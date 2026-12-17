@@ -1,0 +1,17 @@
+{
+  "name": "LaMa big-lama ONNX fp32",
+  "file": "lama_fp32.onnx",
+  "sizeBytes": 208044816,
+  "sha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6",
+  "source": "https://huggingface.co/Carve/LaMa-ONNX",
+  "mirrorUsed": "https://hf-mirror.com/Carve/LaMa-ONNX/resolve/main/lama_fp32.onnx",
+  "upstreamModel": "https://github.com/advimman/lama (big-lama, Samsung Research)",
+  "license": "Apache-2.0",
+  "licenseSource": "Hugging Face model card metadata: license: apache-2.0; original LaMa repository is Apache-2.0",
+  "input": {"name": "image", "shape": ["batch", 3, 512, 512], "dtype": "float32", "range": "0..1 RGB"},
+  "mask": {"name": "mask", "shape": ["batch", 1, 512, 512], "dtype": "float32", "note": "1 = hole to inpaint, 0 = keep"},
+  "output": {"name": "output", "shape": ["batch", 3, 512, 512], "dtype": "float32", "range": "0..255 RGB"},
+  "modificationsByThisProject": "none; the fixed-512 export by Carve is used as downloaded",
+  "fetchedOn": "2026-12-17",
+  "verifiedBy": "scripts/fetch_model.py (size + SHA-256); onnxruntime 1.32.0 loaded and ran it on CPU"
+}

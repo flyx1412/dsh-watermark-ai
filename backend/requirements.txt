@@ -1,0 +1,14 @@
+# Watermark AI backend common runtime dependencies (Python 3.12 tested).
+# Choose ONE inference runtime on top of these:
+#   backend/requirements-cpu.txt  -> onnxruntime (CPU, portable)
+#   backend/requirements-gpu.txt  -> onnxruntime-gpu + CUDA 13 runtime packages
+# scripts/setup.ps1 (default CPU) / scripts/setup.ps1 -Gpu selects the right file.
+fastapi==0.168.1
+uvicorn==0.57.0
+python-multipart==0.0.34
+numpy==2.5.5
+pillow==13.0.0
+opencv-python==5.1.0.95
+imageio-ffmpeg==0.8.2
+rapidocr-onnxruntime==1.4.4
+requests==2.34.2

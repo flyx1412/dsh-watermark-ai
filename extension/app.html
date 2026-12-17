@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>去水印 AI</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="icons/icon128.png" alt="" width="44" height="44">
+        <div>
+          <h1>去水印 AI</h1>
+          <p class="tagline">LaMa 学习式修复 · 图片与视频 · 默认本地处理</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div id="healthBadge" class="health-badge checking" role="status" aria-live="polite">正在检查本地后端…</div>
+        <button id="btnRefreshHealth" class="btn btn-small btn-ghost" type="button" title="重新检查后端连接">重新检查</button>
+        <button id="btnSettings" class="btn btn-small btn-ghost" type="button">后端设置</button>
+        <button id="btnClearCache" class="btn btn-small btn-ghost" type="button" title="清除本地上传、结果和预览缓存">清理本地缓存</button>
+      </div>
+    </header>
+
+    <section id="settingsPanel" class="card settings-panel" hidden aria-label="后端设置">
+      <div class="settings-grid">
+        <div>
+          <h2>处理后端</h2>
+          <p class="muted">扩展本身不内置模型，所有 AI 修复通过这个后端完成。默认地址是本机 <code>http://127.0.0.1:8765</code>。</p>
+          <label class="field-label" for="backendUrlInput">后端地址</label>
+          <div class="inline-field">
+            <input id="backendUrlInput" type="url" spellcheck="false" placeholder="http://127.0.0.1:8765" autocomplete="off">
+            <button id="btnSaveSettings" class="btn btn-primary btn-small" type="button">保存并检查</button>
+            <button id="btnTestBackend" class="btn btn-ghost btn-small" type="button">测试连接</button>
+          </div>
+          <p id="settingsMessage" class="small muted" role="status" aria-live="polite"></p>
+          <div id="remoteWarning" class="warning-box" hidden>
+            <strong>远程后端提示：</strong>你填写的不是本机地址。选择或处理素材时，图片/视频、蒙版和任务参数会发送到该服务器；上传内容、用途、保留期限与访问控制由该服务器的运营者决定。本扩展不会代为上传到其他任何地方。请只使用你信任的服务器。
+          </div>
+        </div>
+        <div class="settings-help">
+          <h2>本地后端启动</h2>
+          <p class="muted">在项目根目录打开终端，运行：</p>
+          <pre><code>powershell -ExecutionPolicy Bypass -File scripts\start.ps1</code></pre>
+          <p class="muted">macOS / Linux：<code>bash scripts/start.sh</code>。首次使用前请运行 <code>scripts/setup.ps1</code>（或 <code>setup.sh</code>）安装依赖，模型缺失时运行 <code>scripts/fetch-model.ps1</code>。完整步骤、模型来源与限制见项目 README。</p>
+          <p class="small muted">自定义远程后端时，扩展会在保存时请求访问该地址的权限（最小权限原则；默认只有本机 127.0.0.1 / localhost）。</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="healthAlert" class="alert" role="alert" hidden></div>
+
+    <nav class="tabs" aria-label="素材类型">
+      <button class="tab-btn active" data-kind="image" type="button">图片去水印 <span class="tab-sub">PNG / JPEG / WebP</span></button>
+      <button class="tab-btn" data-kind="video" type="button">视频去水印 <span class="tab-sub">MP4 / WebM / MOV</span></button>
+    </nav>
+
+    <section id="uploadCard" class="card upload-card">
+      <div id="dropZone" class="dropzone" role="button" tabindex="0" aria-label="拖入或选择文件">
+        <div class="drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="62" height="62"><defs><linearGradient id="upg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b9fa8"/><stop offset="1" stop-color="#16637e"/></linearGradient></defs><rect x="6" y="12" width="52" height="40" rx="10" fill="none" stroke="url(#upg)" stroke-width="3"/><path d="M32 42V22m0 0-9 9m9-9 9 9" fill="none" stroke="#2a7b92" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 47h26" stroke="#9cc9d0" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </div>
+        <h2 id="dropTitle">拖入图片，或点击选择</h2>
+        <p id="dropHint">支持 PNG / JPEG / WebP · 单边不超过 4096 像素</p>
+        <input id="fileInput" type="file" hidden>
+        <button id="btnChoose" class="btn btn-primary" type="button">选择图片</button>
+        <p class="drop-small">也可以把文件直接拖到此处。素材只发送到你配置的后端；默认是本机后端。</p>
+      </div>
+      <div id="uploadError" class="error-box" role="alert" hidden></div>
+    </section>
+
+    <video id="sourceVideo" hidden playsinline muted preload="auto" aria-hidden="true"></video>
+
+    <section id="workspace" hidden>
+      <div class="workspace-grid">
+        <div class="card editor-card">
+          <div class="editor-head">
+            <div class="file-title">
+              <span class="file-dot" aria-hidden="true"></span>
+              <div>
+                <div id="fileName" class="file-name"></div>
+                <div id="fileMeta" class="file-meta"></div>
+              </div>
+            </div>
+            <button id="btnChangeFile" class="btn btn-ghost btn-small" type="button">更换文件</button>
+          </div>
+
+          <div class="stage-wrap">
+            <canvas id="stageCanvas" aria-label="素材预览与蒙版编辑画布"></canvas>
+            <div id="stageLoading" class="stage-loading">正在加载预览…</div>
+          </div>
+          <div id="stageStatus" class="stage-status" role="status" aria-live="polite"></div>
+
+          <div id="maskToolbar" class="toolbar" role="toolbar" aria-label="蒙版工具">
+            <div class="tool-group" role="group" aria-label="绘制工具">
+              <button class="tool-btn active" id="toolBrush" data-tool="brush" type="button" title="画刷：涂出水印区域">画刷</button>
+              <button class="tool-btn" id="toolRect" data-tool="rect" type="button" title="矩形：框选水印区域">矩形</button>
+              <button class="tool-btn" id="toolEraser" data-tool="eraser" type="button" title="橡皮擦：删除蒙版笔画">删除 / 橡皮</button>
+            </div>
+            <label class="brush-control" for="brushSize">笔刷 <input id="brushSize" type="range" min="2" max="200" step="2" value="24"><span id="brushSizeValue">24</span> px</label>
+            <div class="tool-group">
+              <button class="btn btn-small btn-ghost" id="btnUndo" type="button" title="撤销上一步蒙版编辑">撤销</button>
+              <button class="btn btn-small btn-ghost" id="btnRedo" type="button" title="重做">重做</button>
+              <button class="btn btn-small btn-ghost" id="btnClearMask" type="button">清空蒙版</button>
+            </div>
+          </div>
+          <p id="toolHint" class="tool-hint">用画刷涂抹水印，或用矩形框住它。蒙版会以半透明红色显示；处理时只重绘蒙版覆盖的区域。</p>
+
+          <div id="videoControls" class="video-controls" hidden>
+            <div class="video-row">
+              <button id="btnPlay" class="btn btn-small btn-secondary" type="button" title="播放/暂停预览">播放</button>
+              <button id="btnFramePrev" class="btn btn-small btn-ghost" type="button" title="上一帧">上一帧</button>
+              <button id="btnFrameNext" class="btn btn-small btn-ghost" type="button" title="下一帧">下一帧</button>
+              <input id="timeline" type="range" min="0" max="0" step="1" value="0" aria-label="视频时间轴（帧）">
+              <span id="timeLabel" class="time-label">0.00 / 0.00 s</span>
+            </div>
+            <div class="video-row video-key-row">
+              <button id="btnSaveKeyframe" class="btn btn-small btn-secondary" type="button">将当前蒙版保存为修正关键帧</button>
+              <span id="keyframeStatus" class="small muted" role="status"></span>
+            </div>
+            <p class="small muted">初始蒙版请在 <strong>0.00 秒</strong> 处绘制。后面的时间点如果水印移动/形状改变导致自动跟踪不准，可暂停在那一帧重新涂蒙版，编辑器会把它记为修正关键帧；后端会从这些关键帧之间重新跟踪。</p>
+          </div>
+        </div>
+
+        <aside class="side-column">
+          <section class="card panel">
+            <div class="panel-title-row">
+              <h2>1 · 检测与蒙版</h2>
+              <span id="maskStateBadge" class="pill">尚未绘制蒙版</span>
+            </div>
+            <p class="muted">默认先自动：文字候选会自动生成可编辑蒙版——半透明、低对比或旋转文字会自动做<strong>笔画级精修</strong>，高对比不透明文字使用紧贴的 OCR 框；Logo / 叠加层候选只列在下方，点击“加入蒙版”后才生效。自动检测可能漏检或误检，请检查蒙版并用左侧工具修正。</p>
+            <button id="btnAutoDetect" class="btn btn-secondary btn-block" type="button">自动检测并精修水印蒙版</button>
+            <div class="mask-mode-row">
+              <span id="maskModeBadge" class="pill">自动优先</span>
+              <button id="btnManualMode" class="btn btn-small btn-ghost" type="button">手动画 / 精修蒙版</button>
+            </div>
+            <div id="detectionMessage" class="small muted detection-message" role="status" aria-live="polite"></div>
+            <div id="candidateList" class="candidate-list"></div>
+            <div class="divider"></div>
+            <p class="small muted">先由 AI 自动尝试。结果不满意可点“自动返工”（最多 2 次，会增大蒙版外扩以清理残留）；达到上限或你随时想亲自修，都可切换手动：用画刷沿笔画涂，或用橡皮擦掉蒙版多余区域。手动修改后再次点“AI 去水印”。</p>
+          </section>
+
+          <section class="card panel">
+            <h2>2 · AI 修复并导出</h2>
+            <label class="field-label" for="dilateInput">蒙版外扩（像素）</label>
+            <div class="inline-field compact">
+              <input id="dilateInput" type="number" min="0" max="12" step="1" value="2" inputmode="numeric">
+              <span class="small muted">扩大蒙版边缘 0–12 px，用来覆盖水印抗锯齿毛边；越小越贴近笔画。</span>
+            </div>
+
+            <div id="videoQualityField" hidden>
+              <label class="field-label" for="qualityInput">视频输出质量</label>
+              <select id="qualityInput" class="select-input">
+                <option value="fast">快速 / 较小文件（CRF 22，veryfast）</option>
+                <option value="balanced" selected>平衡（CRF 18，medium，默认）</option>
+                <option value="high">高画质（CRF 14，slow，文件更大）</option>
+              </select>
+              <p class="small muted">输出 MP4：视频逐帧重编码为 H.264；全部音轨保留（MP4 兼容编码直接复制，其余转 AAC）；文本字幕转为 mov_text，章节与全局元数据尽量保留。位图字幕等不兼容轨道会跳过并在结果中注明。</p>
+            </div>
+
+            <label class="rights-check">
+              <input id="rightsCheck" type="checkbox">
+              <span><strong>我确认：</strong>素材为本人所有或已获授权使用；我只用本工具做合法的水印移除，不用于绕过 DRM、付费墙、版权保护或其他访问控制。</span>
+            </label>
+            <p class="small muted">处理与导出按钮会在勾选后启用；后端也会拒绝未带确认的请求。请同时遵守 <a href="legal/terms.html" target="_blank" rel="noopener">使用条款</a> 和 <a href="legal/privacy.html" target="_blank" rel="noopener">隐私说明</a>。</p>
+
+            <button id="btnRemove" class="btn btn-primary btn-block btn-large" type="button" disabled>AI 去水印</button>
+
+            <div id="jobPanel" class="job-panel" hidden>
+              <div class="progress-track" role="progressbar" aria-label="处理进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressBar" class="progress-bar"></div></div>
+              <div class="job-row">
+                <span id="jobMessage" class="job-message" role="status" aria-live="polite"></span>
+                <button id="btnCancel" class="btn btn-small btn-danger-ghost" type="button">取消</button>
+              </div>
+              <button id="btnRetry" class="btn btn-small btn-secondary" type="button" hidden>重试</button>
+            </div>
+            <div id="errorBox" class="error-box" role="alert" hidden></div>
+
+            <div id="resultPanel" class="result-panel" hidden>
+              <h3>处理完成</h3>
+              <p id="resultSummary" class="small"></p>
+              <button id="btnDownload" class="btn btn-primary btn-block" type="button">导出处理结果</button>
+              <p id="exportHint" class="small muted">导出前请保持勾选上方授权确认。导出文件为原尺寸；视频保持原分辨率、帧率与音轨。处理结果只保存在本地后端缓存中（默认 24 小时）。</p>
+              <div id="reworkBox" class="rework-box" hidden>
+                <p id="reworkHint" class="small"></p>
+                <div class="rework-actions">
+                  <button id="btnReworkAuto" class="btn btn-secondary btn-small" type="button">自动返工</button>
+                  <button id="btnReworkManual" class="btn btn-ghost btn-small" type="button">手动精修蒙版</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card panel privacy-card">
+            <h2>隐私与范围</h2>
+            <p class="small muted">媒体默认只在你的电脑上由本地 LaMa 模型处理；扩展页面不加载任何第三方脚本、统计或远程字体。后端把上传和结果暂存在本地 <code>data/</code> 目录，默认 24 小时后清理，可点顶部「清理本地缓存」立即删除。</p>
+            <p class="small muted">首版上限：图片 ≤ 4096×4096；视频 ≤ 1080p（总像素 ≤ 1920×1080、单边 ≤ 1920）且 ≤ 60 秒 / ≤ 3600 帧。超限会明确拒绝，不会静默压缩画质。</p>
+          </section>
+        </aside>
+      </div>
+
+      <section id="compareSection" class="card compare-section" hidden>
+        <div class="panel-title-row">
+          <h2 id="compareTitle">处理后预览与前后对比</h2>
+          <span class="pill pill-good">结果文件只在本机</span>
+        </div>
+        <div id="compareBody" class="compare-body"></div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>去水印 AI · v0.2.0 · Chrome / Edge Manifest V3 扩展</span>
+      <span><a href="legal/privacy.html" target="_blank" rel="noopener">隐私说明</a> · <a href="legal/terms.html" target="_blank" rel="noopener">使用条款</a> · LaMa / OpenCV / FFmpeg 等开源组件见 THIRD_PARTY_NOTICES.md</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

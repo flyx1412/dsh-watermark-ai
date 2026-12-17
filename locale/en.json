@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Watermark AI",
+    "description": "Pick a local PNG/JPEG/WebP image in the DSH main panel; automatically detect text watermarks with an editable stroke mask; refine with brush, rectangle, eraser and undo/redo; then repair with a local LaMa backend and export an original-resolution PNG. Requires the local backend and model installed in this project; the bundle tries to start a backend already present beside it. Complex or translucent watermarks may leave artifacts; logos and video use the dedicated browser extension or manual work.",
+    "detail": "docs/DSH_PLUGIN.md"
+  }
+}

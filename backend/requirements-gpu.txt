@@ -1,0 +1,10 @@
+-r requirements.txt
+# NVIDIA GPU runtime tested in this project (Windows 11, RTX 4060 Laptop, driver 616.56).
+# ONNX Runtime 1.32 requires CUDA 13.x + cuDNN 9.x; these pip wheels supply the
+# user-mode DLLs without installing the full CUDA toolkit.  inpaint.py adds
+# their bin directories to the DLL search path before importing onnxruntime.
+onnxruntime-gpu==1.32.0
+nvidia-cublas==13.11.0.59
+nvidia-cuda-nvrtc==13.5.79
+nvidia-cuda-runtime==13.5.76
+nvidia-cudnn-cu13==9.29.0.40

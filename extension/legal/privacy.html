@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>隐私说明 · 去水印 AI</title>
+  <link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<main>
+  <a class="back" href="../app.html">← 返回去水印 AI</a>
+  <h1>隐私说明</h1>
+  <p class="muted">版本：0.1.0 · 适用扩展：去水印 AI（Chrome / Edge Manifest V3） · 模板更新日期：2026-12-17</p>
+  <div class="notice"><strong>分发前请替换：</strong>本文件是随项目提供的事实性隐私说明与模板。对外发布前，请把 <span class="placeholder">[分发者名称]</span>、<span class="placeholder">[联系邮箱 / 项目主页]</span> 替换为真实信息，并根据你实际的服务部署方式（例如你是否运营远程后端）修改第 4 节。</div>
+
+  <h2>1. 核心承诺</h2>
+  <p>去水印 AI 的设计原则是<strong>默认本地处理</strong>。扩展本身不包含统计 SDK、广告、跟踪像素或远程字体，不会向任何第三方分析平台发送数据。</p>
+  <ul>
+    <li>图片、视频、蒙版只在你的浏览器和<strong>你配置的处理后端</strong>之间流转。</li>
+    <li>默认后端地址为 <code>http://127.0.0.1:8765</code>，由你本机的 <code>backend</code> 进程提供；媒体不会离开你的电脑。</li>
+    <li>除非你在“后端设置”中主动填写非本机地址并确认权限，否则扩展不会把媒体上传到互联网。</li>
+  </ul>
+
+  <h2>2. 扩展申请与使用的权限</h2>
+  <table>
+    <thead><tr><th>权限</th><th>用途</th><th>是否必需</th></tr></thead>
+    <tbody>
+      <tr><td><code>storage</code></td><td>在本机浏览器配置存储中保存用户填写的后端地址；不保存任何素材内容。</td><td>必需</td></tr>
+      <tr><td><code>http://127.0.0.1:8765/*</code>、<code>http://localhost:8765/*</code></td><td>连接默认本地后端。</td><td>默认后端必需</td></tr>
+      <tr><td>可选的 <code>http(s)://*/*</code></td><td>仅当用户在设置中保存自定义远程后端时，才会按用户手势申请该后端 origin 的访问权限。</td><td>仅自定义后端时需要，用户可拒绝</td></tr>
+    </tbody>
+  </table>
+  <p>扩展不使用 Cookie、不读取浏览历史、不访问你的其他标签页或网页内容、不申请下载权限；导出通过后端返回的带 <code>Content-Disposition</code> 的下载响应完成。</p>
+
+  <h2>3. 扩展本地保存的数据</h2>
+  <ul>
+    <li><strong>后端地址</strong>：保存于 <code>chrome.storage.local</code> 的 <code>watermarkAi.backendUrl</code> 键，可随时修改或通过卸载扩展删除。</li>
+    <li><strong>当前编辑状态</strong>：素材、蒙版、撤销历史只保存在扩展页面的内存里，关闭该标签页/扩展页面后即丢失（未主动写入磁盘）。</li>
+  </ul>
+
+  <h2>4. 处理后端的数据处理</h2>
+  <p><strong>默认情况（本机自托管后端）：</strong>你启动的本地后端将上传的原始素材、蒙版、生成的结果和预览帧临时保存在本机项目目录的 <code>backend/data/</code> 下（可通过 <code>WATERMARK_DATA_DIR</code> 修改）。默认保留 <strong>24 小时</strong>，后端启动时和运行期间会按此期限清理过期文件；你也可以在扩展顶部点击“清理本地缓存”立即删除所有上传、蒙版、结果和预览缓存。</p>
+  <p>本地后端处理的用途<strong>仅为</strong>：解码素材、运行 LaMa 学习式图像修复模型与蒙版跟踪、写入结果文件供当前页面前后对比/导出。它不需要账号或 API 密钥，不会将素材发送到其他服务，也不用于训练模型。</p>
+  <p><strong>远程 / 自建服务：</strong>如果你把后端地址改为非本机地址，选择或处理素材时，相应文件（源图片/视频、蒙版 PNG、任务参数以及生成的输出文件）会被发送到该地址。该服务器上的数据用途、保留期限、日志、访问控制和删除方式由该服务器运营者决定；你应在使用前阅读其政策并只选择你信任的服务。去水印 AI 的分发者 <span class="placeholder">[如提供官方远程后端，请在此写明地址、处理内容、用途、保留期限与删除方式；若没有，请写“本项目不提供官方远程服务，只支持自托管本地后端”]</span>。</p>
+
+  <h2>5. 第三方组件</h2>
+  <p>本地后端使用开源组件：LaMa big-lama（Apache-2.0）、ONNX Runtime（MIT）、OpenCV（Apache-2.0）、FFmpeg（LGPL/GPL，取决于构建）、RapidOCR / PP-OCR（Apache-2.0 及模型条款）、Pillow（HPND）、NumPy（BSD-3-Clause）、FastAPI / Uvicorn（MIT/BSD）等。组件清单、模型来源与许可证见项目的 <code>THIRD_PARTY_NOTICES.md</code>。这些组件在本地运行；它们不会自行联网。首次安装依赖时由 <code>pip</code> 从你配置的软件源下载软件包，不涉及用户素材。</p>
+
+  <h2>6. 你的权利与删除方式</h2>
+  <ul>
+    <li>点击扩展顶部“清理本地缓存”可删除本机后端保存的全部上传/结果/预览缓存。</li>
+    <li>关闭扩展页面后会清除本次编辑的内存状态。</li>
+    <li>卸载扩展可删除扩展配置（包括保存的后端地址）。</li>
+    <li>如使用远程后端，请向该后端运营者行使访问、更正、删除等权利。</li>
+  </ul>
+
+  <h2>7. 未成年人、跨境与更新</h2>
+  <p>本工具不面向未成年人营销。默认本地处理不涉及跨境传输；使用你自己选择的远程后端时，请自行确认其所在地区及适用法律要求。</p>
+  <p>本说明可能随功能更新而变化；重大变更会在项目 README 与扩展页面中注明。</p>
+
+  <h2>8. 联系方式与分发者</h2>
+  <p>分发者：<span class="placeholder">[分发者名称]</span> · 联系方式：<span class="placeholder">[联系邮箱 / 项目主页]</span></p>
+  <p class="muted">本页是模板；对外发布前必须由实际分发者根据其真实的数据实践填写、核对并承担相应合规责任。</p>
+</main>
+</body>
+</html>

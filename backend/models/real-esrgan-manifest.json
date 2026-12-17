@@ -1,0 +1,16 @@
+{
+  "name": "Real-ESRGAN x4plus anime 6B (ONNX RRDBNet)",
+  "file": "RealESRGAN_x4plus_anime_6B.onnx",
+  "sizeBytes": 17906556,
+  "sha256": "2648cab4c4343541c1aa291c6754e9e8edbe7a813fffc2a677423dd12cb6b7f7",
+  "sourceUsed": "https://hf-mirror.com/deepghs/imgutils-models/resolve/main/real_esrgan/RealESRGAN_x4plus_anime_6B.onnx",
+  "convertedBy": "deepghs/imgutils-models (repo license: MIT) — ONNX port of the upstream weights",
+  "upstreamModel": "RealESRGAN_x4plus_anime_6B.pth, xinntao/Real-ESRGAN release v0.2.2.4 (2021-08-31)",
+  "upstreamLicense": "BSD-3-Clause, Copyright (c) 2021 Xintao Wang",
+  "upstreamSource": "https://github.com/xinntao/Real-ESRGAN",
+  "purpose": "Optional offline 4x anime/illustration super-resolution for already watermark-removed images; not used by the extension's inpainting jobs",
+  "input": {"name": "image.1", "layout": "NCHW float32 RGB 0..1, dynamic H/W"},
+  "output": {"name": "image", "layout": "NCHW float32 RGB, 4x larger; clip to 0..1 in caller"},
+  "recommendedEncoding": {"scale": 4, "tile": 256, "overlap": 64, "contextPad": 48, "blend": "linear complementary 2D weights"},
+  "disclaimer": "Upscaling synthesizes plausible fine detail; it does not recover the artist's original pixels and can change linework/texture. Review before publishing."
+}

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <defs>
+    <linearGradient id="wmaBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f4f55"/>
+      <stop offset="1" stop-color="#123447"/>
+    </linearGradient>
+    <linearGradient id="wmaSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8bcfdf"/>
+      <stop offset="1" stop-color="#f4d6d8"/>
+    </linearGradient>
+    <linearGradient id="wmaSkyAfter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ed7e3"/>
+      <stop offset="1" stop-color="#ffe5d4"/>
+    </linearGradient>
+    <linearGradient id="wmaAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0a99a"/>
+      <stop offset="1" stop-color="#e55975"/>
+    </linearGradient>
+    <clipPath id="wmaCardA"><rect x="76" y="70" width="212" height="158" rx="16"/></clipPath>
+    <clipPath id="wmaCardB"><rect x="352" y="70" width="212" height="158" rx="16"/></clipPath>
+  </defs>
+  <rect width="640" height="300" rx="20" fill="url(#wmaBg)"/>
+  <circle cx="570" cy="40" r="95" fill="#bfeae5" opacity=".08"/>
+  <circle cx="40" cy="285" r="90" fill="#f2c7b3" opacity=".10"/>
+
+  <!-- left: watermarked input + editable mask -->
+  <g clip-path="url(#wmaCardA)">
+    <rect x="76" y="70" width="212" height="158" fill="url(#wmaSky)"/>
+    <circle cx="242" cy="104" r="17" fill="#ffe8a8"/>
+    <path d="M76 198 L142 128 L190 173 L215 146 L288 204 L288 228 L76 228Z" fill="#5c9c9a"/>
+    <path d="M76 207 L126 170 L171 210 L208 176 L288 215 L288 228 L76 228Z" fill="#286d75"/>
+    <g opacity=".28" fill="#fff">
+      <circle cx="112" cy="126" r="10"/><circle cx="128" cy="119" r="13"/><circle cx="146" cy="127" r="9"/>
+      <circle cx="269" cy="148" r="8"/><circle cx="282" cy="140" r="10"/>
+    </g>
+    <path d="M124 103 q7 -8 14 0 q8 -11 16 -1" fill="none" stroke="#405d78" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+    <rect x="119" y="171" width="126" height="30" rx="8" fill="#122f3e" opacity=".44"/>
+    <rect x="132" y="179" width="48" height="5" rx="2.5" fill="#f9f4f2"/><rect x="186" y="179" width="46" height="5" rx="2.5" fill="#f9f4f2"/>
+    <rect x="132" y="188" width="82" height="4" rx="2" fill="#f9f4f2" opacity=".8"/>
+    <!-- editable stroke mask -->
+    <g fill="none" stroke="#ff7188" stroke-width="5" stroke-linecap="round" opacity=".9">
+      <path d="M134 181 h12 M152 181 h17 M176 181 h9 M191 181 h14"/>
+      <path d="M132 190 h22 M162 190 h21 M191 190 h17"/>
+      <circle cx="128" cy="189" r="6" fill="#ff7188" stroke="none"/>
+    </g>
+    <!-- mask handles -->
+    <g fill="#fff" stroke="#ff7188" stroke-width="2">
+      <rect x="119" y="171" width="126" height="30" rx="8" fill="none"/>
+      <circle cx="119" cy="171" r="4"/><circle cx="245" cy="171" r="4"/><circle cx="119" cy="201" r="4"/><circle cx="245" cy="201" r="4"/>
+    </g>
+    <!-- brush cursor -->
+    <g transform="translate(246 208) rotate(38)">
+      <rect x="-4" y="-24" width="8" height="30" rx="3" fill="#f6dfc4"/>
+      <rect x="-5" y="-29" width="10" height="10" rx="3" fill="#ff7188"/>
+      <rect x="-4" y="6" width="8" height="9" rx="1" fill="#3a2a33"/>
+    </g>
+  </g>
+  <rect x="76" y="70" width="212" height="158" rx="16" fill="none" stroke="#c9efea" stroke-opacity=".45"/>
+
+  <!-- arrow -->
+  <g transform="translate(308 148)">
+    <circle r="18" fill="#bff1e9" opacity=".16"/>
+    <path d="M-10 0 H9 M2 -7 L10 0 L2 7" fill="none" stroke="#bff1e9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- right: repaired result -->
+  <g clip-path="url(#wmaCardB)">
+    <rect x="352" y="70" width="212" height="158" fill="url(#wmaSkyAfter)"/>
+    <circle cx="518" cy="104" r="17" fill="#ffedb5"/>
+    <path d="M352 198 L418 128 L466 173 L491 146 L564 204 L564 228 L352 228Z" fill="#6ebbb0"/>
+    <path d="M352 207 L402 170 L447 210 L484 176 L564 215 L564 228 L352 228Z" fill="#2d827c"/>
+    <g opacity=".38" fill="#fff">
+      <circle cx="389" cy="125" r="10"/><circle cx="405" cy="118" r="13"/><circle cx="423" cy="126" r="9"/>
+      <circle cx="545" cy="148" r="8"/><circle cx="557" cy="140" r="10"/>
+    </g>
+    <path d="M400 102 q7 -8 14 0 q8 -11 16 -1" fill="none" stroke="#405d78" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+    <circle cx="478" cy="177" r="12" fill="#fff" opacity=".28"/>
+    <path d="M411 184 q16 -17 37 -11 q17 5 28 0 q20 -7 37 8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".42"/>
+  </g>
+  <rect x="352" y="70" width="212" height="158" rx="16" fill="none" stroke="#f4c4bb" stroke-opacity=".6"/>
+
+  <!-- sparkle over result -->
+  <g transform="translate(549 83)" fill="#fff5cf">
+    <path d="M0 -14 Q3 -3 14 0 Q3 3 0 14 Q-3 3 -14 0 Q-3 -3 0 -14Z"/>
+    <path d="M17 -3 Q18 3 24 5 Q18 7 17 12 Q16 7 11 5 Q16 3 17 -3Z" opacity=".8"/>
+  </g>
+
+  <!-- bottom legend dots: editable mask -> local LaMa repair -->
+  <g transform="translate(76 254)">
+    <circle cx="4" cy="4" r="4" fill="#ff7188"/>
+    <rect x="14" y="0.5" width="74" height="7" rx="3.5" fill="#d8f3ee" opacity=".6"/>
+    <circle cx="112" cy="4" r="4" fill="#9ce4d4"/>
+    <rect x="122" y="0.5" width="92" height="7" rx="3.5" fill="#d8f3ee" opacity=".6"/>
+    <circle cx="236" cy="4" r="4" fill="#ffd0a8"/>
+    <rect x="246" y="0.5" width="66" height="7" rx="3.5" fill="#d8f3ee" opacity=".6"/>
+  </g>
+  <g transform="translate(352 254)">
+    <circle cx="4" cy="4" r="4" fill="#fff5cf"/>
+    <rect x="14" y="0.5" width="110" height="7" rx="3.5" fill="#d8f3ee" opacity=".45"/>
+    <rect x="14" y="0.5" width="64" height="7" rx="3.5" fill="#bff1e9"/>
+  </g>
+</svg>

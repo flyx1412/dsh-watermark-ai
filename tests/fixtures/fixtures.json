@@ -1,0 +1,354 @@
+{
+  "image_text": {
+    "scenario": "图片文字水印",
+    "input": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\image_text.png",
+    "clean": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\image_text_clean.png",
+    "mask": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\image_text_mask.png",
+    "width": 960,
+    "height": 540,
+    "mask_rects": [
+      {
+        "x": 546,
+        "y": 488,
+        "w": 383,
+        "h": 36
+      }
+    ]
+  },
+  "image_logo": {
+    "scenario": "图片 Logo 水印",
+    "input": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\image_logo.png",
+    "clean": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\image_logo_clean.png",
+    "mask": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\image_logo_mask.png",
+    "width": 960,
+    "height": 540,
+    "mask_rects": [
+      {
+        "x": 40,
+        "y": 34,
+        "w": 250,
+        "h": 73
+      }
+    ]
+  },
+  "image_translucent": {
+    "scenario": "图片半透明水印",
+    "input": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\image_translucent.png",
+    "clean": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\image_translucent_clean.png",
+    "mask": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\image_translucent_mask_precise.png",
+    "mask_coarse": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\image_translucent_mask_coarse.png",
+    "width": 960,
+    "height": 540,
+    "mask_rects": [
+      {
+        "x": 95,
+        "y": 320,
+        "w": 348,
+        "h": 180
+      },
+      {
+        "x": 375,
+        "y": 270,
+        "w": 348,
+        "h": 180
+      },
+      {
+        "x": 615,
+        "y": 355,
+        "w": 348,
+        "h": 180
+      }
+    ]
+  },
+  "video_dynamic": {
+    "scenario": "视频动态水印（移动+缩放）",
+    "input": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\video_dynamic.mp4",
+    "clean": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\video_dynamic_clean.mp4",
+    "clean_frames_dir": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\ground_truth\\video_dynamic",
+    "mask": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\video_dynamic_mask0.png",
+    "initial_mask_rect": {
+      "x": 150,
+      "y": 168,
+      "w": 129,
+      "h": 37
+    },
+    "frame_rects": [
+      {
+        "x": 150,
+        "y": 168,
+        "w": 129,
+        "h": 37
+      },
+      {
+        "x": 156,
+        "y": 172,
+        "w": 130,
+        "h": 37
+      },
+      {
+        "x": 161,
+        "y": 175,
+        "w": 131,
+        "h": 38
+      },
+      {
+        "x": 165,
+        "y": 178,
+        "w": 133,
+        "h": 38
+      },
+      {
+        "x": 170,
+        "y": 180,
+        "w": 134,
+        "h": 38
+      },
+      {
+        "x": 175,
+        "y": 179,
+        "w": 135,
+        "h": 39
+      },
+      {
+        "x": 180,
+        "y": 178,
+        "w": 137,
+        "h": 39
+      },
+      {
+        "x": 185,
+        "y": 175,
+        "w": 138,
+        "h": 39
+      },
+      {
+        "x": 190,
+        "y": 170,
+        "w": 139,
+        "h": 40
+      },
+      {
+        "x": 195,
+        "y": 166,
+        "w": 141,
+        "h": 40
+      },
+      {
+        "x": 200,
+        "y": 161,
+        "w": 142,
+        "h": 41
+      },
+      {
+        "x": 205,
+        "y": 157,
+        "w": 143,
+        "h": 41
+      },
+      {
+        "x": 210,
+        "y": 154,
+        "w": 145,
+        "h": 41
+      },
+      {
+        "x": 215,
+        "y": 152,
+        "w": 146,
+        "h": 42
+      },
+      {
+        "x": 220,
+        "y": 152,
+        "w": 147,
+        "h": 42
+      },
+      {
+        "x": 224,
+        "y": 154,
+        "w": 149,
+        "h": 42
+      },
+      {
+        "x": 229,
+        "y": 156,
+        "w": 150,
+        "h": 43
+      },
+      {
+        "x": 234,
+        "y": 160,
+        "w": 151,
+        "h": 43
+      }
+    ],
+    "width": 480,
+    "height": 270,
+    "fps": 12,
+    "duration": 1.5,
+    "frames": 18,
+    "has_audio": true
+  },
+  "video_dynamic_enhanced": {
+    "scenario": "视频输出增强（双音轨 / 字幕 / 章节）",
+    "input": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\video_dynamic_enhanced.mkv",
+    "clean": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\video_dynamic_clean.mp4",
+    "clean_frames_dir": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\ground_truth\\video_dynamic",
+    "mask": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\video_dynamic_mask0.png",
+    "initial_mask_rect": {
+      "x": 150,
+      "y": 168,
+      "w": 129,
+      "h": 37
+    },
+    "frame_rects": [
+      {
+        "x": 150,
+        "y": 168,
+        "w": 129,
+        "h": 37
+      },
+      {
+        "x": 156,
+        "y": 172,
+        "w": 130,
+        "h": 37
+      },
+      {
+        "x": 161,
+        "y": 175,
+        "w": 131,
+        "h": 38
+      },
+      {
+        "x": 165,
+        "y": 178,
+        "w": 133,
+        "h": 38
+      },
+      {
+        "x": 170,
+        "y": 180,
+        "w": 134,
+        "h": 38
+      },
+      {
+        "x": 175,
+        "y": 179,
+        "w": 135,
+        "h": 39
+      },
+      {
+        "x": 180,
+        "y": 178,
+        "w": 137,
+        "h": 39
+      },
+      {
+        "x": 185,
+        "y": 175,
+        "w": 138,
+        "h": 39
+      },
+      {
+        "x": 190,
+        "y": 170,
+        "w": 139,
+        "h": 40
+      },
+      {
+        "x": 195,
+        "y": 166,
+        "w": 141,
+        "h": 40
+      },
+      {
+        "x": 200,
+        "y": 161,
+        "w": 142,
+        "h": 41
+      },
+      {
+        "x": 205,
+        "y": 157,
+        "w": 143,
+        "h": 41
+      },
+      {
+        "x": 210,
+        "y": 154,
+        "w": 145,
+        "h": 41
+      },
+      {
+        "x": 215,
+        "y": 152,
+        "w": 146,
+        "h": 42
+      },
+      {
+        "x": 220,
+        "y": 152,
+        "w": 147,
+        "h": 42
+      },
+      {
+        "x": 224,
+        "y": 154,
+        "w": 149,
+        "h": 42
+      },
+      {
+        "x": 229,
+        "y": 156,
+        "w": 150,
+        "h": 43
+      },
+      {
+        "x": 234,
+        "y": 160,
+        "w": 151,
+        "h": 43
+      }
+    ],
+    "width": 480,
+    "height": 270,
+    "fps": 12,
+    "duration": 1.5,
+    "frames": 18,
+    "has_audio": true,
+    "audio_tracks": 2,
+    "subtitle_tracks": 1,
+    "chapters": 2,
+    "format": "mkv"
+  },
+  "image_translucent_auto": {
+    "scenario": "图片半透明/旋转水印（仅自动笔画级蒙版）",
+    "input": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\image_translucent.png",
+    "clean": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\image_translucent_clean.png",
+    "mask": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\image_translucent_mask_precise.png",
+    "mask_coarse": "D:\\大肥鱼\\DeepSeek  QQ\\watermark-ai\\tests\\fixtures\\image_translucent_mask_coarse.png",
+    "width": 960,
+    "height": 540,
+    "mask_rects": [
+      {
+        "x": 95,
+        "y": 320,
+        "w": 348,
+        "h": 180
+      },
+      {
+        "x": 375,
+        "y": 270,
+        "w": 348,
+        "h": 180
+      },
+      {
+        "x": 615,
+        "y": 355,
+        "w": 348,
+        "h": 180
+      }
+    ]
+  }
+}

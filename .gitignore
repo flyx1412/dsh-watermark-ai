@@ -1,0 +1,28 @@
+# local environment / secrets
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# downloaded model weights (fetch with scripts/fetch-model.ps1)
+backend/models/*.onnx
+backend/models/*.onnx.download
+backend/models/.parts/
+
+# runtime media and caches (contain uploaded user media; never commit)
+backend/data/
+outputs/
+dist/
+backend/models/.cache/
+tests/.browser-profile*
+tests/.runtime-data/
+tests/results/
+playwright-report/
+test-results/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

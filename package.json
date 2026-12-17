@@ -1,0 +1,55 @@
+{
+  "name": "dsh-watermark-ai",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "In-DSH image watermark repair panel with automatic stroke masks, manual canvas editing, local LaMa backend and original-resolution PNG export.",
+  "license": "MIT",
+  "icon": "extension/icons/icon128.png",
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./extension/icons/icon128.png",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs/DSH_PLUGIN*.md",
+    "docs/DSHMARKET_SUBMISSION.md",
+    "docs/dsh-preview*.svg",
+    "screenshots.json",
+    "docs/screenshots/*.png",
+    "extension/icons/icon128.png",
+    "extension/icons/icon-source-512.png",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "backend/app/*.py",
+    "backend/run_server.py",
+    "backend/requirements*.txt",
+    "backend/models/README.md",
+    "backend/models/*.json",
+    "scripts/*.ps1",
+    "scripts/*.sh",
+    "scripts/*.py"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
