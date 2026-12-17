@@ -96,7 +96,7 @@ watermark-ai/
 - **安装/入口**：在 DSH Desktop 的插件管理里添加本地目录（或从 GitHub 仓库安装）后，左侧会新增 **去水印 AI** 面板。左侧图标 → 主面板 = DSH 原生 React 页面，不是 iframe。
 - **功能（当前仅图片）**：选择或拖入 PNG / JPEG / WebP（≤4096 单边）→ 自动检测文字水印并生成可编辑蒙版（半透明/旋转尝试笔画级精修）→ 其他候选点击“加入蒙版” → 画刷、矩形、删除 / 橡皮、撤销 / 重做 / 清空 → 确认授权 → GPU/CPU LaMa 修复 → 原图 / 结果并列对比 → 自动返工最多 2 次（外扩 +2px）→ 导出原尺寸 PNG。视频请继续使用 Chrome / Edge 扩展或宿主工具。
 - **后端依赖**：面板使用 `http://127.0.0.1:8765` 的本地 Watermark AI 后端。若仓库根部存在 `.venv` 与 `backend/models/lama_fp32.onnx`，`index.js` 会在插件加载时尝试自动启动 `backend/run_server.py`，并只管理它自己启动的进程；否则请在项目根运行 `scripts/setup-gpu.ps1`（或 `scripts/setup.ps1`）与 `scripts/start.ps1`。后端新增允许 `dsh-app://app` 与 loopback HTTP 来源（DSH 面板所在来源）的 CORS 校验；远程来源仍只接受显式 `WATERMARK_ALLOWED_ORIGINS`。
-- **上架状态**：本地已安装到 DSH Desktop profile 并完成真实图片流程验证；**尚未创建公开 GitHub 仓库，也尚未向 awesome-dsh-plugin 提 PR**。详见 [docs/DSHMARKET_SUBMISSION.md](docs/DSHMARKET_SUBMISSION.md)。
+- **上架状态**：本地已安装到 DSH Desktop profile 并完成真实图片流程验证；公开仓库为 <https://github.com/flyx1412/dsh-watermark-ai>，已向 awesome-dsh-plugin 提交收录 PR [#24073](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/24073)。PR 尚待仓库满 1 天后的自动复检与维护者合并；**合并前不算已上架**。详见 [docs/DSHMARKET_SUBMISSION.md](docs/DSHMARKET_SUBMISSION.md)。
 - **限制**：DSH 版首版不做视频、不做 GIF/HEIC；自动检测对 Logo/叠加层只给候选，需要手动确认；复杂、半透明或大面积水印可能有残留。插件依赖本地 Python 环境，不会自动安装依赖或下载模型。
 
 [![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)

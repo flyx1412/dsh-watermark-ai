@@ -8,11 +8,13 @@
 - ✅ 仓库根目录已做成可安装的 DSH bundle：`dsh-watermark-ai@0.2.0`，`dsh.bundle` 指向 `cordis.patch.yml`，并声明 `dsh.client`。
 - ✅ 已在本机 DSH Desktop（`0.3.0-rc.3`，profile `desktop`）通过插件管理器安装，结果为 `application: applied`，左侧出现 **去水印 AI**。
 - ✅ 已在真实 DSH 面板中验证：后端自动启动（GPU/CUDA）；选择 `tests/fixtures/image_text.png`；自动检测生成蒙版；切换手动精修；画刷绘制蒙版；撤销；LaMa 修复；原图/结果对比；自动返工（外扩 2→4）；原尺寸 PNG 导出（下载文件 SHA-256 与后端结果一致）。
-- ⚠️ **尚未完成公开上架的两步**：创建公开 GitHub 仓库，以及向 `awesome-dsh-plugin` 提收录 PR。本机当前没有 GitHub 登录凭据，也没有 `git` / `gh` 命令；发布需要你的 GitHub 账号。
+- ✅ 公开 GitHub 仓库已创建：<https://github.com/flyx1412/dsh-watermark-ai>（public，默认分支 `main`，topics：`dsh-plugin`、`watermark-removal`、`image-editing`、`lama`、`fastapi`）。源码不含 `.venv`、模型权重、用户素材或测试输出。
+- 🚀 收录 PR 已创建：<https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/24073>（open，只新增 `data/plugins/flyx1412__dsh-watermark-ai.yml` 一个文件）。
+- ⏳ 仓库创建于 **2026-12-17 16:41:46 UTC**（北京时间 2026-12-18 00:41）；CI 的 repo age 检查需满 1 天后才会通过。`regate.yml` 每 6 小时自动重跑被年龄拦住的 PR，预计下一次有效复检后转绿；在转绿并由维护者合并前，不能算已上架。
 
-## 1. 建公开 GitHub 仓库
+## 1. 公开 GitHub 仓库（已完成）
 
-建议仓库名：`dsh-watermark-ai`（包名也是 `dsh-watermark-ai`）；owner 使用你的 GitHub 用户名或组织。仓库需 **public**，默认分支 `main`。
+已创建仓库：`flyx1412/dsh-watermark-ai`（包名也是 `dsh-watermark-ai`）；public，默认分支 `main`。
 
 仓库根目录就是 DSH 插件包，也是完整项目。推送前确认不要提交：
 
@@ -98,11 +100,10 @@ Installed the bundle in DSH Desktop 0.3.0-rc.3. The sidebar entry opens a native
 [![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
 ```
 
-## 5. 待办交接
+## 5. 当前发布记录与后续
 
-真正要提 PR，需要以下之一：
-
-1. 在本机登录 GitHub（浏览器或 `gh auth login`），然后由我继续建仓库、推送并提 PR；或
-2. 你创建公开仓库并把文件推上去（仓库需满 1 天后），告诉我 owner/repo，我再生成准确的 YAML 和 PR 文案。
-
-本环境目前没有 GitHub token / SSH key / `git` / `gh`，所以无法代你完成这一步。
+- GitHub 账号 `flyx1412` 已通过 GitHub Device Flow 授权（`repo`、`read:user`）；临时登录令牌只保存在本机工具临时目录，不写入仓库。
+- 公开仓库：<https://github.com/flyx1412/dsh-watermark-ai>；初版 108 个文件，含源码、文档、截图、合成测试素材；不含 `.venv`、208MB LaMa 权重与本地数据。
+- Fork：<https://github.com/flyx1412/awesome-dsh-plugin>；提交分支 `add-dsh-watermark-ai`。
+- 收录 PR：<https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/24073>。
+- 需要观察：等仓库满 1 天后，PR 的 repo-age 检查自动复检；维护者人工审核并用其他机械检查通过后，dshmarket 商店页面会在站点重建后收集条目。**PR 尚未合并，当前不能说已经上架。**
